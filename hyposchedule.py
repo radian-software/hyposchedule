@@ -261,8 +261,10 @@ def parse_course_data(courses_filename):
         course_name = course_data['name']
         data_blob = course_data['times']
         for line in data_blob.splitlines():
+            if re.match(r'^\s*//', line):
+                continue
             line_match = re.match(
-                r'([A-Z]+)\s*([0-9A-Z]+)\s*(AF|CH|CM|HM|JM|JP|PO|PZ|SC)-([0-9]+)\s+\(([^\)]+)\):\s+(.*)',
+                r'^\s*([A-Z]+)\s*([0-9A-Z]+)\s*(AF|CH|CM|HM|JM|JP|PO|PZ|SC)-([0-9]+)\s+\(([^\)]+)\):\s+(.*)$',
                 line)
             assert line_match, "Couldn't match line: " + line
             department, course_code, school, section_number, instructor, times_blob = line_match.groups()
